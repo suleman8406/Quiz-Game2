@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="quiz-header">
+            <a href="/" class="back-link">← Back</a>
+            <h2 class="quiz-title">Answer All Questions</h2>
+            <span class="q-count">{{ questions|length }} Questions</span>
+        </div>
+
+        <form method="POST" id="quizForm">
+            {% for q in questions %}
+                {% set q_index = loop.index0 %}
+                <div class="question-card">
+                    <div class="q-number">Q{{ loop.index }}</div>
+                    <p class="q-text">{{ q.question }}</p>
+                    <div class="options-grid">
+                        {% for option in q.options %}
+                        <label class="option-label">
+                            <input type="radio" name="q{{ q_index }}" value="{{ option }}" required>
+                            <span class="option-text">{{ option }}</span>
+                        </label>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endfor %}
+
+            <div class="submit-row">
+                <button type="submit" class="btn-start">Submit Quiz →</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

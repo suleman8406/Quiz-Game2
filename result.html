@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="result-card">
+            <div class="badge">RESULT</div>
+            <div class="score-display">
+                <span class="score-num">{{ score }}</span>
+                <span class="score-sep">/</span>
+                <span class="score-total">{{ total }}</span>
+            </div>
+
+            {% set percent = (score / total * 100) | int %}
+            {% if percent >= 80 %}
+                <p class="result-msg excellent">🎉 Excellent! Outstanding performance!</p>
+            {% elif percent >= 60 %}
+                <p class="result-msg good">👍 Good job! Keep it up!</p>
+            {% elif percent >= 40 %}
+                <p class="result-msg average">📚 Not bad! Keep learning!</p>
+            {% else %}
+                <p class="result-msg poor">💪 Keep practicing! You'll do better!</p>
+            {% endif %}
+
+            <div class="progress-bar-wrap">
+                <div class="progress-bar" style="width: {{ percent }}%"></div>
+            </div>
+            <p class="percent-text">{{ percent }}% Score</p>
+        </div>
+
+        <div class="review-section">
+            <h3 class="review-title">Review Answers</h3>
+            {% for r in results %}
+            <div class="review-card {% if r.is_correct %}correct{% else %}wrong{% endif %}">
+                <div class="review-q">
+                    <span class="review-num">{{ loop.index }}</span>
+                    {{ r.question }}
+                </div>
+                <div class="review-answers">
+                    <span class="your-ans {% if r.is_correct %}correct-text{% else %}wrong-text{% endif %}">
+                        Your answer: {{ r.user_answer if r.user_answer else 'Not answered' }}
+                    </span>
+                    {% if not r.is_correct %}
+                    <span class="correct-ans">✓ Correct: {{ r.correct_answer }}</span>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="submit-row">
+            <a href="/" class="btn-start">Play Again →</a>
+        </div>
+    </div>
+</body>
+</html>

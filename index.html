@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Game</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="hero-card">
+            <div class="badge">KNOWLEDGE TEST</div>
+            <h1 class="title">QUIZ<span class="accent">GAME</span></h1>
+            <p class="subtitle">Test your knowledge across 20 questions covering science, geography, history & tech.</p>
+            <div class="stats-row">
+                <div class="stat">
+                    <span class="stat-num">{{ total }}</span>
+                    <span class="stat-label">Questions</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-num">4</span>
+                    <span class="stat-label">Options Each</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-num">∞</span>
+                    <span class="stat-label">Replays</span>
+                </div>
+            </div>
+            <a href="/quiz" class="btn-start">Start Quiz →</a>
+        </div>
+    </div>
+</body>
+</html>
